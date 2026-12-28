@@ -1,0 +1,24 @@
+{
+  "baseUrl": "https://www.megaproject.com/",
+  "maxPages": 15,
+  "delayMs": 1500,
+  "timeoutMs": 25000,
+  "settleMs": 1600,
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "seedPaths": [],
+  "screenshots": "issues",
+  "failOn": "high",
+  "profile": "auto",
+  "mode": "all"
+}

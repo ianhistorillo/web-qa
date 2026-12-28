@@ -1,0 +1,15 @@
+{
+  "name": "megaproject",
+  "origin": "https://www.megaproject.com",
+  "seedPaths": ["/", "/news", "/data", "/report/weekly-report", "/recruitment", "/sales", "/advertise-with-us", "/about-us", "/subscription", "/login", "/support/contact-us", "/privacy-policy"],
+  "builtIn": "megaproject",
+  "journeys": [
+    {
+      "id": "mp-login-ui",
+      "name": "Login page exposes a password field",
+      "path": "/login",
+      "device": "desktop",
+      "steps": [{"type":"visible","selector":"input[type=password]"}]
+    }
+  ]
+}

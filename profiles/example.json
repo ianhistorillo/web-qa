@@ -1,0 +1,14 @@
+{
+  "name": "example-site",
+  "origin": "https://example.com",
+  "seedPaths": ["/"],
+  "journeys": [
+    {
+      "id": "homepage-content",
+      "name": "Homepage heading is visible",
+      "path": "/",
+      "device": "desktop",
+      "steps": [{"type": "visible", "selector": "h1"}, {"type":"textIncludes","selector":"h1","value":"Example Domain"}]
+    }
+  ]
+}

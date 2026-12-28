@@ -1,0 +1,53 @@
+name: Website QA
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Authorized target URL (blank uses config.json)'
+        type: string
+        required: false
+      mode:
+        description: 'Test suite'
+        type: choice
+        options: [all, audit, functional]
+        default: all
+      max_pages:
+        description: 'Maximum pages (1-100)'
+        type: string
+        default: '15'
+  # Enable scheduled production scans only after approval:
+  # schedule:
+  #   - cron: '0 1 * * 1' # Monday 9 AM Philippines time
+permissions:
+  contents: read
+concurrency:
+  group: website-qa
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Run QA
+        env:
+          TARGET_URL: ${{ inputs.target_url }}
+          QA_MODE: ${{ inputs.mode }}
+          MAX_PAGES: ${{ inputs.max_pages }}
+        run: |
+          args=(--mode "${QA_MODE:-all}" --max-pages "${MAX_PAGES:-15}" --out reports/ci)
+          if [ -n "$TARGET_URL" ]; then args+=(--url "$TARGET_URL"); fi
+          npm run qa -- "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-qa-report
+          path: reports/ci/
+          if-no-files-found: warn
+          retention-days: 14
